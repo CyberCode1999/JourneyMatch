@@ -28,7 +28,9 @@ body {
     display: inline-block;
     vertical-align: top;
 }
-
+.row.result-row{
+    margin-left: 7%;
+}
 @media (min-width:768px){
 	/* Keep controls visible on larger screens */
 	.carousel-control.left{ left:10px; }
@@ -371,14 +373,18 @@ a.title h1 {
 }
 
 .result-row {
-    width: auto;
+    width: 100%;
+    max-width: 900px;
     margin-left: auto;
     margin-right: auto;
+    display: flex;
+    justify-content: center;
 }
 
 .result-row .col-md-8 {
     float: none;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
     width: 100%;
     max-width: 900px;
 }
@@ -679,3 +685,55 @@ a.title h1 {
 }
 
 .carousel-control:before { background: none !important; }
+
+#carousel .slide {
+    display: none;
+}
+
+#carousel .slide.active {
+    display: grid;
+    grid-template-columns: minmax(180px, 40%) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+#carousel .photo {
+    width: 100%;
+    min-height: 210px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e9f3f4;
+}
+
+#carousel .photo img {
+    width: 100%;
+    height: 210px;
+    display: block;
+    object-fit: cover;
+}
+
+#carousel .photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #153243;
+    font-family: 'Tienne', serif;
+}
+
+#carousel .pick-btn {
+    margin-top: 14px;
+    border-radius: 999px;
+}
+
+#carousel .pick-btn.selected {
+    background: #78E0DC;
+    border-color: #153243;
+    color: #153243;
+}
+
+@media (max-width: 767px) {
+    #carousel .slide.active {
+        grid-template-columns: 1fr;
+        padding: 24px 48px 55px;
+    }
+}
