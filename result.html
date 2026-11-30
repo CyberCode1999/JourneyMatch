@@ -157,7 +157,8 @@
                 try { sessionStorage.removeItem(COOKIE); } catch (e) {}
                 return;
             }
-            // Ranked list, position 1 = most wanted. Kept compact: cookies cap at ~4KB.
+            // Ranked list, position 1 = most wanted. Kept compact: cookies cap at ~4KB
+            // (so image/link URLs are deliberately NOT stored here).
             var ranked = picks.map(function (destIndex, position) {
                 var d = destinations[destIndex] || {};
                 return {
@@ -241,7 +242,9 @@
                         name: lines[0].replace(/^[\s*#\-\d.)]+/, '').trim(),
                         country: '',
                         description: lines.slice(1).join('\n').trim() || chunk,
-                        why: ''
+                        why: '',
+                        image_url: '',
+                        link: ''
                     };
                 });
         }
@@ -323,19 +326,36 @@
             slide.setAttribute('role', 'button');
             slide.setAttribute('tabindex', '0');
 
-            slide.appendChild(el('div', 'num', String(i + 1)));
+            /* --- photo column (left) --- */
+            var photo = el('div', 'photo');
+            loadPhoto(photo, safeUrl(dest.image_url), dest, null);
+            slide.appendChild(photo);
+
+            /* --- text column (right) --- */
+            var text = el('div', 'text');
+            text.appendChild(el('div', 'num', String(i + 1)));
 
             var heading = el('h3', null, dest.name || 'Destination ' + (i + 1));
             heading.appendChild(el('span', 'rank-flag', ''));
-            slide.appendChild(heading);
+            text.appendChild(heading);
 
-            if (dest.country) slide.appendChild(el('p', 'country', dest.country));
-            slide.appendChild(el('p', 'description', dest.description || ''));
-            if (dest.why) slide.appendChild(el('p', 'why', dest.why));
+            if (dest.country) text.appendChild(el('p', 'country', dest.country));
+            text.appendChild(el('p', 'description', dest.description || ''));
+            if (dest.why) text.appendChild(el('p', 'why', dest.why));
+
+            var linkUrl = safeUrl(dest.link);
+            if (linkUrl) {
+                var host = '';
+                try { host = new URL(linkUrl).hostname.replace(/^www\./, ''); } catch (e) {}
+                text.appendChild(externalLink(linkUrl, 'Read more' + (host ? ' on ' + host : ''), 'more'));
+            }
 
             var btn = el('button', 'btn btn-default pick-btn', 'Pick this destination');
             btn.type = 'button';
-            slide.appendChild(btn);
+            text.appendChild(document.createElement('br'));
+            text.appendChild(btn);
+
+            slide.appendChild(text);
 
             slide.addEventListener('click', function () { toggle(i); });
             slide.addEventListener('keydown', function (e) {
