@@ -28,9 +28,6 @@ body {
     display: inline-block;
     vertical-align: top;
 }
-.row.result-row{
-    margin-left: 7%;
-}
 @media (min-width:768px){
 	/* Keep controls visible on larger screens */
 	.carousel-control.left{ left:10px; }
