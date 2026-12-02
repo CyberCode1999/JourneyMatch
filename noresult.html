@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="X-UA-Compatible"
+      content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>No Results Found</title>
+    <link
+      rel="stylesheet"
+      href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <style>
+      /* The words the user typed, shown back to them */
+      #searched-words {
+        display: none;
+        margin-top: 14px;
+        font-style: italic;
+        color: #153243;
+      }
+      #searched-words strong { font-style: normal; }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid text-left">
+      <a
+        class="title"
+        href="index.html">
+        <h1>JourneyMatch</h1></a
+      >
+      <p id="Slogen">Find your Ideal Destination</p>
+    </div>
+    <div id="no-result-container" class="container">
+        <img id="no-results-image"
+            src="Images/no-results.png"
+            alt="No Results Found"
+            class="img-responsive center-block"
+            style="max-width: 300px; margin-top: 20px" />
+            <div id="no-results-text" class="text-center" style="margin-top: 20px">
+        <h2>No Results Found</h2>
+        <h1>Your Perfect Match is still out there!</h1>
+        <p id="content-text">
+            We couldn&rsquo;t find a destination that fits every answer.
+            Adjust one or two preferences and we&rsquo;ll search again.
+        </p>
+        <p id="searched-words"></p>
+        <p id="tip1-text">
+            <strong>Tip 1:</strong> Try adjusting your budget, date, or duration to find more options.
+        </p>
+        <p id="tip2-text">
+            <strong>Tip 2:</strong> Consider exploring different airlines or hotels to expand your options.
+        </p>
+
+        <a
+            href="question.html"
+            class="btn btn-primary">Adjust Search Parameters</a
+        >
+        </div>
+    </div>
+
+    <footer
+      class="text-center"
+      id="footer"
+      style="margin-top: 20px">
+      <p>Need inspiration? Explore popular Journeys!</p>
+      <a href="index.html"> Back to Home</a>
+    </footer>
+
+    <script>
+      /* question.html sends the words and the reason in the URL hash:
+         noresult.html#b64.<base64url of {"question":"...","reason":"..."}>   */
+      (function () {
+        function fromBase64Url(str) {
+          var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) { b64 += "="; }
+          var binary = atob(b64);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return new TextDecoder().decode(bytes);
+        }
+
+        var hash = window.location.hash ? window.location.hash.slice(1) : "";
+        if (!hash) return;
+
+        var info = null;
+        try {
+          info = JSON.parse(
+            hash.indexOf("b64.") === 0
+              ? fromBase64Url(hash.slice(4))
+              : decodeURIComponent(hash)
+          );
+        } catch (e) {
+          console.warn("Could not read the no-result details:", e);
+          return;
+        }
+        if (!info) return;
+
+        // Why the search came back empty, straight from the assistant
+        if (info.reason) {
+          document.getElementById("content-text").textContent = info.reason;
+        }
+
+        // Echo the words back so the user can see what was searched
+        if (info.question) {
+          var box = document.getElementById("searched-words");
+          var label = document.createElement("strong");
+          label.textContent = "You searched for: ";
+          box.appendChild(label);
+          box.appendChild(document.createTextNode('“' + info.question + '”'));
+          box.style.display = "block";
+        }
+      })();
+    </script>
+  </body>
+</html>

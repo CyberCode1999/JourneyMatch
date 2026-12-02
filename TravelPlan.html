@@ -5,11 +5,466 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Travel Plan</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
     <link
         rel="stylesheet"
         href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <style>
+        /* Range slider + its live value */
+        #price-range {
+            width: 100%;
+            padding: 0;
+            height: 34px;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        #budgetValue {
+            display: inline-block;
+            min-width: 110px;
+            margin-top: 4px;
+            padding: 4px 12px;
+            border-radius: 14px;
+            background: #153243;
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+        }
+        .range-ends {
+            float: right;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* --- required-field feedback ------------------------------------- */
+        .needed > .control-label:after {
+            content: " *";
+            color: #a94442;
+        }
+        .form-group.missing .form-control {
+            border-color: #d9a0a0;
+            background-color: #fdf7f7;
+        }
+        #form-status {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #a94442;
+        }
+        #searchBtn[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* --- ranking carried over from result.html ------------------------ */
+        #ranking-box {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border: 1px solid #d6e9c6;
+            border-radius: 6px;
+            background: #f1f9f1;
+        }
+        #ranking-box ol { margin: 6px 0 0 18px; }
+        #change-ranking {
+            float: right;
+            margin-left: 12px;
+        }
+        #no-ranking {
+            display: none;
+            margin-bottom: 18px;
+        }
+
+        /* --- optional "match my three words" ------------------------------ */
+        #words-box {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border: 1px solid #c7ddf0;
+            border-radius: 6px;
+            background: #f2f8fc;
+        }
+        #words-box .words {
+            font-style: italic;
+            font-weight: 700;
+        }
+        #words-box .optional {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #777;
+        }
+        #matchWordsBtn {
+            margin-left: 10px;
+        }
+        #matchWordsBtn.on {
+            background-color: #5cb85c;
+            border-color: #4cae4c;
+            color: #fff;
+        }
+    </style>
 </head>
 <body>
+    <div class="container-fluid text-left">
+    <a
+        class="title"
+        href="index.html"
+        ><h1>JourneyMatch</h1></a>
+    <p id="Slogen">Find your Ideal Destination</p>
+    </div>
+    <div id="container" class="container">
+        <div id="formContainer" class="container">
 
-</body> 
+            <!-- Filled in from the jm_preferences cookie set on result.html -->
+            <div id="ranking-box">
+                <a href="result.html" id="change-ranking" class="btn btn-default btn-sm">
+                    &#8249; Change my ranking
+                </a>
+                <strong>Your ranked destinations</strong>
+                <ol id="ranking-list"></ol>
+            </div>
+            <div id="no-ranking" class="alert alert-warning">
+                No ranked destinations found yet &mdash;
+                <a href="question.html">run a search</a> and pick your favourites first.
+                You can still plan without them.
+            </div>
+
+            <!-- The three words typed on question.html, if there are any -->
+            <div id="words-box">
+                <span>Your three words:</span>
+                <span class="words" id="words-text"></span>
+                <button type="button" class="btn btn-default btn-sm" id="matchWordsBtn">
+                    Match my three words
+                </button>
+                <span class="optional">Optional &mdash; turn this on and the plan will follow that theme.</span>
+            </div>
+
+            <form class="form-horizontal" id="travelForm" novalidate>
+                <div class="form-group" id="group-price">
+                    <label for="price-range" class="col-sm-2 control-label">Price Range:</label>
+                    <div class="col-sm-10">
+                        <input type="range" class="form-control" id="price-range" min="150" max="10000" step="50" value="150">
+                        <span id="budgetValue">$150</span>
+                        <span class="range-ends">$150 &ndash; $10,000+</span>
+                    </div>
+                </div>
+                <div class="form-group needed" id="group-date">
+                    <label for="date" class="col-sm-2 control-label">Date:</label>
+                    <div class="col-sm-10">
+                        <input type="date" class="form-control" id="date" placeholder="Enter date" required>
+                    </div>
+                </div>
+                <div class="form-group needed" id="group-duration">
+                    <label for="duration" class="col-sm-2 control-label">Duration (days):</label>
+                    <div class="col-sm-10">
+                        <input type="number" class="form-control" id="duration" min="1" max="60" placeholder="Enter duration in days" required>
+                    </div>
+                </div>
+                <div class="form-group needed" id="group-airline">
+                    <label for="Airline" class="col-sm-2 control-label">Preferred Airline:</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="Airline" placeholder="Enter preferred airline" required>
+                    </div>
+                </div>
+                <div class="form-group needed" id="group-hotel">
+                    <label for="Hotel" class="col-sm-2 control-label">Hotel Price Range:</label>
+                    <div class="col-sm-10">
+                        <select class="form-control" id="Hotel" required>
+                            <option value="">Select a hotel price range</option>
+                            <option value="budget">Hotel $ &ndash; budget</option>
+                            <option value="mid">Hotel $$ &ndash; mid-range</option>
+                            <option value="luxury">Hotel $$$ &ndash; luxury</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group needed" id="group-popularity">
+                    <label for="popularity" class="col-sm-2 control-label">Popularity:</label>
+                    <div class="col-sm-10">
+                        <select class="form-control" id="popularity" required>
+                            <option value="">Select popularity</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-offset-2 col-sm-10">
+                        <button type="submit" class="btn btn-primary" id="searchBtn" disabled>Search</button>
+                        <div id="form-status">Fill in every field to enable Search.</div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+        <div id="resultContainer" class="container">
+            <ol class="list-group" id="resultList">
+                <li class="list-group-item">No results found.</li>
+                <li class="list-group-item">Please try again with different criteria.</li>
+                <li class="list-group-item">You can also explore popular Journeys on the home page.</li>
+            </ol>
+        </div>
+    </div>
+    <footer class="text-center"
+    id="footer"
+    style="margin-top: 20px">
+        <p>Need inspiration? Explore popular Journeys!</p>
+        <a href="index.html"> Back to Home</a>
+    </footer>
+
+    <script>
+    (function () {
+        var API_URL = location.protocol.indexOf('http') === 0
+            ? '/api/travelplan'
+            : 'http://127.0.0.1:5000/api/travelplan';
+
+        var PLAN_COOKIE = 'jm_travelplan';      // this form's answers
+        var RANK_COOKIE = 'jm_preferences';     // ranking saved on result.html
+        var WORDS_COOKIE = 'jm_words';          // the 3 words from question.html
+
+        var slider   = document.getElementById('price-range');
+        var output   = document.getElementById('budgetValue');
+        var form     = document.getElementById('travelForm');
+        var btn      = document.getElementById('searchBtn');
+        var status   = document.getElementById('form-status');
+        var list     = document.getElementById('resultList');
+
+        /* ---------- price slider ---------------------------------------- */
+        function formatPrice(value) {
+            var number = Number(value).toLocaleString('en-US');
+            var atMax = Number(value) >= Number(slider.max);
+            return '$' + number + (atMax ? '+' : '');
+        }
+        function updatePrice() { output.textContent = formatPrice(slider.value); }
+        slider.addEventListener('input', updatePrice);
+        slider.addEventListener('change', updatePrice);
+        updatePrice();
+
+        /* ---------- cookie helpers (session cookies: no expiry) ---------- */
+        function setSessionCookie(name, value) {
+            document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; SameSite=Lax';
+        }
+        function getCookie(name) {
+            var parts = document.cookie ? document.cookie.split('; ') : [];
+            for (var i = 0; i < parts.length; i++) {
+                var eq = parts[i].indexOf('=');
+                if (parts[i].slice(0, eq) === name) {
+                    return decodeURIComponent(parts[i].slice(eq + 1));
+                }
+            }
+            return '';
+        }
+        function cookiesWork() {
+            try {
+                document.cookie = 'jm_test=1; path=/; SameSite=Lax';
+                var ok = document.cookie.indexOf('jm_test=1') !== -1;
+                document.cookie = 'jm_test=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                return ok;
+            } catch (e) { return false; }
+        }
+        var COOKIES_OK = cookiesWork();
+
+        function saveStore(name, value) {
+            if (COOKIES_OK) { setSessionCookie(name, value); }
+            else { try { sessionStorage.setItem(name, value); } catch (e) {} }
+        }
+        function readStore(name) {
+            var raw = COOKIES_OK ? getCookie(name) : '';
+            if (!raw) { try { raw = sessionStorage.getItem(name) || ''; } catch (e) {} }
+            return raw;
+        }
+
+        /* ---------- ranking saved on result.html ------------------------- */
+        var ranking = [];
+        (function showRanking() {
+            var raw = readStore(RANK_COOKIE);
+            var saved = null;
+            if (raw) { try { saved = JSON.parse(raw); } catch (e) {} }
+
+            if (saved && Array.isArray(saved.picks) && saved.picks.length) {
+                ranking = saved.picks.slice().sort(function (a, b) { return a.rank - b.rank; });
+                var ol = document.getElementById('ranking-list');
+                ranking.forEach(function (pick) {
+                    var li = document.createElement('li');
+                    li.textContent = pick.name + (pick.country ? ', ' + pick.country : '');
+                    ol.appendChild(li);
+                });
+                document.getElementById('ranking-box').style.display = 'block';
+            } else {
+                document.getElementById('no-ranking').style.display = 'block';
+            }
+        })();
+
+        /* ---------- the three words, matched only if the user asks ------- */
+        var threeWords = readStore(WORDS_COOKIE);
+        var matchWords = false;                 // off by default: this is optional
+        var matchBtn = document.getElementById('matchWordsBtn');
+
+        if (threeWords) {
+            document.getElementById('words-text').textContent = '\u201C' + threeWords + '\u201D';
+            document.getElementById('words-box').style.display = 'block';
+
+            matchBtn.addEventListener('click', function () {
+                matchWords = !matchWords;
+                matchBtn.classList.toggle('on', matchWords);
+                matchBtn.textContent = matchWords
+                    ? '\u2713 Matching your three words'
+                    : 'Match my three words';
+            });
+        }
+
+        /* ---------- every field must be filled before Search works ------- */
+        var fields = [
+            { id: 'date',       group: 'group-date',       label: 'Date' },
+            { id: 'duration',   group: 'group-duration',   label: 'Duration' },
+            { id: 'Airline',    group: 'group-airline',    label: 'Preferred airline' },
+            { id: 'Hotel',      group: 'group-hotel',      label: 'Hotel price range' },
+            { id: 'popularity', group: 'group-popularity', label: 'Popularity' }
+        ];
+
+        function valueOf(field) {
+            return document.getElementById(field.id).value.trim();
+        }
+
+        function missingFields() {
+            return fields.filter(function (field) {
+                var value = valueOf(field);
+                if (!value) return true;
+                if (field.id === 'duration') {
+                    var days = Number(value);
+                    return !isFinite(days) || days < 1;
+                }
+                return false;
+            });
+        }
+
+        function validate(markEmpty) {
+            var missing = missingFields();
+
+            fields.forEach(function (field) {
+                var group = document.getElementById(field.group);
+                var isMissing = missing.indexOf(field) !== -1;
+                // only paint a field red once the user has been there
+                group.classList.toggle('missing', isMissing && markEmpty);
+            });
+
+            btn.disabled = missing.length > 0;
+
+            if (missing.length) {
+                status.style.color = '#a94442';
+                status.textContent = 'Still needed: ' +
+                    missing.map(function (f) { return f.label; }).join(', ') + '.';
+            } else {
+                status.style.color = '#3c763d';
+                status.textContent = 'All set — press Search.';
+            }
+            return missing.length === 0;
+        }
+
+        fields.forEach(function (field) {
+            var input = document.getElementById(field.id);
+            input.addEventListener('input', function () { validate(false); });
+            input.addEventListener('change', function () { validate(true); });
+            input.addEventListener('blur', function () { validate(true); });
+        });
+        validate(false);
+
+        /* ---------- submit: save to cookies, send to the AI -------------- */
+        // Visible text of the chosen price bracket ("Hotel $$ - mid-range").
+        // selectedIndex works in every browser; selectedOptions does not.
+        function hotelLabel() {
+            var select = document.getElementById('Hotel');
+            var option = select.options[select.selectedIndex];
+            return option ? option.textContent.trim() : '';
+        }
+
+        function collectOptions() {
+            return {
+                budget_max: Number(slider.value),
+                budget_label: formatPrice(slider.value),
+                date: document.getElementById('date').value,
+                duration_days: Number(document.getElementById('duration').value),
+                airline: document.getElementById('Airline').value.trim(),
+                hotel: document.getElementById('Hotel').value,            // budget | mid | luxury
+                hotel_label: hotelLabel(),                                  // "Hotel $$ - mid-range"
+                popularity: document.getElementById('popularity').value,
+                match_words: matchWords,                      // optional theme toggle
+                words: matchWords ? threeWords : '',          // the 3 words, when asked for
+                saved_at: new Date().toISOString()
+            };
+        }
+
+        function setList(items) {
+            list.innerHTML = '';
+            items.forEach(function (text) {
+                var li = document.createElement('li');
+                li.className = 'list-group-item';
+                li.style.whiteSpace = 'pre-wrap';
+                li.textContent = text;
+                list.appendChild(li);
+            });
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            if (!validate(true)) return;    // belt and braces: button is disabled too
+
+            var options = collectOptions();
+
+            // Store the answers in a session cookie before sending them off
+            saveStore(PLAN_COOKIE, JSON.stringify(options));
+
+            btn.disabled = true;
+            setList(['Building your travel plan...']);
+
+            try {
+                var response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ options: options, ranking: ranking })
+                });
+
+                var data = await response.json();
+
+                if (response.ok && data.plan) {
+                    // The full plan is printed in the Flask terminal; show it here too
+                    setList(String(data.plan).split(/\n\s*\n/).filter(Boolean));
+                } else {
+                    setList(['Error: ' + (data.error || 'The server could not build a plan.')]);
+                }
+            } catch (error) {
+                setList(['Could not reach the Python backend. Make sure testapp.py is running on port 5000.']);
+                console.error('API Error:', error);
+            } finally {
+                btn.disabled = false;
+                validate(true);
+            }
+        });
+
+        /* ---------- bring back answers from earlier in this session ------ */
+        (function restore() {
+            var raw = readStore(PLAN_COOKIE);
+            if (!raw) return;
+            try {
+                var saved = JSON.parse(raw);
+                if (saved.budget_max) { slider.value = saved.budget_max; updatePrice(); }
+                if (saved.date) document.getElementById('date').value = saved.date;
+                if (saved.duration_days) document.getElementById('duration').value = saved.duration_days;
+                if (saved.airline) document.getElementById('Airline').value = saved.airline;
+                if (saved.hotel) document.getElementById('Hotel').value = saved.hotel;
+                if (saved.popularity) document.getElementById('popularity').value = saved.popularity;
+                if (saved.match_words && threeWords) {
+                    matchWords = true;
+                    matchBtn.classList.add('on');
+                    matchBtn.textContent = '\u2713 Matching your three words';
+                }
+                validate(false);
+            } catch (e) { /* ignore a malformed cookie */ }
+        })();
+    })();
+    </script>
+</body>
+</html>

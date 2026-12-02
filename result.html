@@ -229,6 +229,19 @@
 
         .message { padding: 30px; white-space: pre-wrap; }
         #cookie-note { display: none; font-size: 12px; margin-top: 8px; }
+
+        /* "Let's plan your trip" button */
+        #plan-trip {
+            background-color: #153243;
+            color: #fff;
+            border-color: rgba(0, 0, 0, 0.75);
+        }
+        #plan-trip:hover,
+        #plan-trip:focus,
+        #plan-trip:active {
+            background-color: #0f2a36;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -270,6 +283,7 @@
         </div>
 
         <div class="result-actions">
+            <a href="travelplan.html" id="plan-trip" class="btn">Let’s plan your trip</a>
             <a href="question.html" id="back-to-question" class="btn">Take the Quiz Again</a>
             <a href="index.html" id="back-to-home" class="btn">Home</a>
         </div>

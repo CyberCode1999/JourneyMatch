@@ -26,7 +26,7 @@
       <p id="Slogen">Find your Ideal Destination</p>
     </div>
     <!-- Form for user input
-        Going to add at least two more fields for questions. 
+        Going to add at least two more fields for questions.
         Each question will have a unique ID and label and on the same page -->
     <div id="question-page">
       <div
@@ -78,7 +78,8 @@
       </div>
     </div>
 
-    <!-- Status / error messages (on success the browser goes to result.html) -->
+    <!-- Status / error messages (on success the browser goes to result.html,
+         or to noresult.html when the words cannot be matched) -->
     <div
       id="status-wrapper"
       style="margin-top: 20px">
@@ -98,6 +99,28 @@
 
     <script>
       const API_URL = "http://127.0.0.1:5000/api/recommend";
+
+      // The three words are kept in a session cookie so travelplan.html can
+      // offer to build a plan around them. No expiry => it dies with the browser.
+      const WORDS_COOKIE = "jm_words";
+
+      function rememberWords(words) {
+        try {
+          document.cookie =
+            WORDS_COOKIE +
+            "=" +
+            encodeURIComponent(words) +
+            "; path=/; SameSite=Lax";
+        } catch (e) {
+          /* cookies blocked */
+        }
+        // file:// pages ignore cookies, so keep a copy here too
+        try {
+          sessionStorage.setItem(WORDS_COOKIE, words);
+        } catch (e) {
+          /* storage blocked */
+        }
+      }
 
       // UTF-8 safe base64url encoding, for passing the result through the URL hash
       function toBase64Url(str) {
@@ -125,6 +148,8 @@
 
           if (!questionInput) return;
 
+          rememberWords(questionInput);   // store the 3 words for later pages
+
           submitBtn.disabled = true;
           statusDiv.style.display = "flex";
           statusDiv.className = "alert alert-info";
@@ -141,7 +166,14 @@
 
             const data = await response.json();
 
-            if (response.ok && (data.recommendation || data.destinations)) {
+            // The words could not be matched to real destinations: the backend
+            // says so with no_match, or came back with an empty list.
+            const noMatch =
+              response.ok &&
+              (data.no_match === true ||
+                !(data.destinations && data.destinations.length));
+
+            if (response.ok && !noMatch) {
               const payload = {
                 question: questionInput,
                 destinations: data.destinations || [],
@@ -166,6 +198,27 @@
               // base64url keeps the hash free of quotes, newlines and % signs.
               window.location.href =
                 "result.html#b64." + toBase64Url(JSON.stringify(payload));
+            } else if (noMatch) {
+              statusDiv.innerHTML =
+                '<span class="status-text">No matching destinations — taking you to some tips...</span>';
+
+              const miss = {
+                question: questionInput,
+                reason:
+                  data.reason ||
+                  "We could not match those words to any real destination.",
+              };
+
+              // Clear any older result so result.html cannot show a stale list
+              try {
+                localStorage.removeItem("journeyPayload");
+                sessionStorage.removeItem("journeyPayload");
+              } catch (storageError) {
+                /* storage blocked on file:// - the hash below still works */
+              }
+
+              window.location.href =
+                "noresult.html#b64." + toBase64Url(JSON.stringify(miss));
             } else {
               statusDiv.className = "alert alert-danger";
               statusDiv.innerHTML =
