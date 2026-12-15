@@ -136,6 +136,16 @@
         border-color: #4cae4c;
         color: #fff;
       }
+
+      /* --- date field: label above input ------------------------------ */
+      #group-date #date-label {
+        width: 100%;
+        text-align: left;
+        padding-right: 15px;
+      }
+      #group-date > .col-sm-12 {
+        width: 100%;
+      }
     </style>
   </head>
   <body>
@@ -201,10 +211,10 @@
               id="price-range-label"
               for="price-range"
               class="col-sm-2 control-label"
-              >Price Range:</label
-            >
+              >Budget:</label>
             <div class="col-sm-10">
-              <input
+                <span class="range-ends">$150 &ndash; $10,000+</span>
+                <input
                 type="range"
                 class="form-control"
                 id="price-range"
@@ -212,19 +222,19 @@
                 max="10000"
                 step="50"
                 value="150" />
-              <span id="budgetValue">$150</span>
-              <span class="range-ends">$150 &ndash; $10,000+</span>
+                <span id="budgetValue">150</span>
+              
             </div>
           </div>
           <div
             class="form-group needed"
             id="group-date">
-            <label
+            <label id="date-label"
               for="date"
-              class="col-sm-2 control-label"
+              class="col-sm-12 control-label"
               >Date:</label
             >
-            <div class="col-sm-10">
+            <div class="col-sm-12">
               <input
                 type="date"
                 class="form-control"
@@ -369,7 +379,7 @@
         function formatPrice(value) {
           var number = Number(value).toLocaleString("en-US");
           var atMax = Number(value) >= Number(slider.max);
-          return "$" + number + (atMax ? "+" : "");
+          return "" + number + (atMax ? "+" : "");
         }
         function updatePrice() {
           var value = Number(slider.value);

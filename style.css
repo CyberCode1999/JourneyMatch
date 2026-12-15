@@ -733,6 +733,42 @@ a.title h1 {
     color: #153243;
     margin-top: 8px;
 }
+.range-ends {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+    margin-top: 2px;
+    padding-left: 90%;
+}
+#budgetValue {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+    margin-top: 2px;
+}
+#budgetValue::before {
+    content: '$';
+}
+#budgetValue::after {
+    content: '';
+}
+#date-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+
+    color: #153243;
+    margin-top: 8px;
+}
+#date {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+    margin-top: 2px;
+    width: 100%;
+    max-width: 100px;
+}
 @media (max-width: 767px) {
     #carousel .slide.active {
         grid-template-columns: 1fr;
