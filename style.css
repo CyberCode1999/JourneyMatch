@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tienne:wght@400;700&family=Raleway:wght@400;500;600;700&family=Italianno&display=swap');
 
-/* Global page setup and background styling */
+/* ========================================================================== */
+/* 1. Global page defaults and shared layout                                  */
+/* ========================================================================== */
 html, body {
     width: 100%;
     overflow-x: hidden;
@@ -15,7 +17,7 @@ body {
     flex-direction: column;
 }
 
-/* Center button row (Bootstrap 3 compatibility) */
+/* Center button rows while preserving Bootstrap 3 column compatibility. */
 .row.justify-content-center {
     text-align: center;
     margin: 0 auto;
@@ -38,14 +40,13 @@ body {
 	.carousel-control.right{ right:5px; }
 }
 
-/* Page layout row that stretches full width */
+/* Full-bleed rows and header banner */
 .row {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
 }
 
-/* Header banner styling for the JourneyMatch title and slogan */
 .container-fluid {
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -64,7 +65,7 @@ body {
     line-height: 1.5;
     color: #000;
 }
-/* Title link styling */
+/* Brand title and slogan */
 a.title,
 a.title:hover,
 a.title:focus,
@@ -93,7 +94,9 @@ a.title h1 {
     line-height: 1;
 }
 
-/* Footer styling to match the turquoise header */
+/* ========================================================================== */
+/* 2. Shared brand elements: header title and fixed footer                    */
+/* ========================================================================== */
 
 #footer p{
     
@@ -120,7 +123,10 @@ a.title h1 {
     box-sizing: border-box;
 }
 
-/* Spacing for the image carousel and action sections */
+/* ========================================================================== */
+/* 3. Home page content and primary call to action                            */
+/* ========================================================================== */
+/* Home page image carousel spacing */
 #imageCarousel {
 	margin-top: 50px;
 	margin-bottom: 50px;
@@ -147,7 +153,7 @@ a.title h1 {
 	margin-bottom: 30px;
 }
 
-/* About section heading styling */
+/* About section typography */
 #about {
 	margin-top: 20px;
 	font-family: 'Italianno',
@@ -162,7 +168,7 @@ a.title h1 {
     line-height: 1.5;
     color: #000;
 }
-/* Main CTA button styling */
+/* Main call-to-action button */
 #button {
     margin-top: 20px;
     margin-bottom: 20px;
@@ -187,7 +193,10 @@ a.title h1 {
     border-radius: 999px;
 }
 
-/* Result page carousel styling to match the app theme */
+/* ========================================================================== */
+/* 4. Recommendation results and destination carousel                         */
+/* ========================================================================== */
+/* Results page spacing and trip-planning action */
 #result-container {
     margin-top: 30px;
     margin-bottom: 30px;
@@ -227,6 +236,7 @@ a.title h1 {
     padding: 20px 20px 18px;
 }
 
+/* Individual destination slides and their content */
 .slide {
     display: none;
     min-height: 250px;
@@ -292,6 +302,7 @@ a.title h1 {
     font-family: 'Raleway', sans-serif;
 }
 
+/* Carousel navigation controls, counter, and pagination dots */
 .nav-arrow {
     position: absolute;
     top: 50%;
@@ -369,6 +380,7 @@ a.title h1 {
     color: #000;
 }
 
+/* Results layout, supporting text, and return actions */
 .result-row {
     width: 100%;
     max-width: 900px;
@@ -461,7 +473,10 @@ a.title h1 {
 	font-size: 35px;
 }
 
-/* Form styling */
+/* ========================================================================== */
+/* 5. Question page and recommendation form                                   */
+/* ========================================================================== */
+/* Form card and page-level alignment */
 #recommendForm {
 	width: 100%;
 	max-width: 1300px;
@@ -492,6 +507,7 @@ a.title h1 {
     padding-bottom: 5%;
 }
 
+/* Question prompt, text input, and submit/retry buttons */
 .form-group {
 	margin: 15px;
 }
@@ -538,6 +554,7 @@ a.title h1 {
 	background-color: #0f2a36;
 }
 
+/* Submission status, loading indicator, and error state */
 #status-wrapper {
 	display: flex;
 	justify-content: center;
@@ -611,7 +628,10 @@ a.title h1 {
 	text-decoration: none;
 }
 
-/* Carousel image sizing and layout */
+/* ========================================================================== */
+/* 6. Shared image carousel                                                  */
+/* ========================================================================== */
+/* Carousel frame and responsive image sizing */
 #imageCarousel {
 	margin-top: 50px;
 	margin-bottom: 50px;

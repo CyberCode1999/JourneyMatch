@@ -68,21 +68,21 @@
                 >Ask again?</a
               >
             </div>
+
+            <!-- Status / error messages, inside the card so the spinner is
+                 visible straight away (on success the browser goes to
+                 result.html, or to noresult.html when nothing matched) -->
+            <div id="status-wrapper">
+              <div
+                id="status"
+                class="alert alert-info"
+                style="display: none; white-space: pre-wrap"></div>
+            </div>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- Status / error messages (on success the browser goes to result.html,
-         or to noresult.html when the words cannot be matched) -->
-    <div
-      id="status-wrapper"
-      style="margin-top: 20px">
-      <div
-        id="status"
-        class="alert alert-info"
-        style="display: none; white-space: pre-wrap"></div>
-    </div>
 
  <!-- Footer -->
     <footer
