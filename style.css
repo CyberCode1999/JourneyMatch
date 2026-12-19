@@ -747,11 +747,13 @@ a.title h1 {
     border-color: #153243;
     color: #153243;
 }
-#price-range-label {
-    font-family: 'Tienne', serif;
-    font-size: 1.5rem;
-    color: #153243;
-    margin-top: 8px;
+
+
+@media (max-width: 767px) {
+    #carousel .slide.active {
+        grid-template-columns: 1fr;
+        padding: 24px 48px 55px;
+    }
 }
 .range-ends {
     display: flex;
@@ -760,38 +762,127 @@ a.title h1 {
     font-size: 1.2rem;
     color: #153243;
     margin-top: 2px;
-    padding-left: 90%;
+    white-space: nowrap;
 }
-#budgetValue {
+#budget-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    color: #153243;
+    text-align: left;
+}
+
+#budget-value {
     font-family: 'Tienne', serif;
     font-size: 1.2rem;
     color: #153243;
     margin-top: 2px;
+
 }
-#budgetValue::before {
+
+#budget-value
+::before {
     content: '$';
 }
-#budgetValue::after {
+
+#budget-value::after {
     content: '';
 }
+
 #date-label {
     font-family: 'Tienne', serif;
     font-size: 1.5rem;
-
     color: #153243;
-    margin-top: 8px;
+    text-align: left;
 }
-#date {
+
+#date-input {
     font-family: 'Tienne', serif;
     font-size: 1.2rem;
     color: #153243;
-    margin-top: 2px;
-    width: 100%;
-    max-width: 100px;
 }
-@media (max-width: 767px) {
-    #carousel .slide.active {
-        grid-template-columns: 1fr;
-        padding: 24px 48px 55px;
-    }
+#duration-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    color: #153243;
+
+}
+
+#duration-input {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+}
+
+#Airline-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    color: #153243;
+
+}
+#Airline-input {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+}
+
+#Hotel-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    color: #153243;
+
+}
+
+#Hotel-input {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+
+}
+#popularity-label {
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    color: #153243;
+
+    text-align: left;
+}
+#popularity-input {
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    color: #153243;
+
+}
+#searchBtn {
+    margin: 20px auto;
+    padding: 16px 34px;
+    display: block;
+    width: 150px;
+    max-width: 200px;
+    font-family: 'Tienne', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.03em;
+    background-color: #21485f;
+    border: 2px solid rgba(0, 0, 0, 0.75);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+} 
+
+#advanced-search {
+    margin: 20px auto;
+    padding: 16px 34px;
+    display: block;
+    font-family: 'Tienne', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.03em;
+    background-color: #21485f;
+    border: 2px solid rgba(0, 0, 0, 0.75);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }

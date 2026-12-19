@@ -16,6 +16,9 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
     <style>
+      /* ================================================================
+         1. BUDGET RANGE SLIDER
+         ================================================================ */
       /* Range slider + its live value */
       #price-range {
         width: 100%;
@@ -69,6 +72,9 @@
         box-shadow: 0 1px 4px rgba(21, 50, 67, 0.35);
       }
 
+      /* ================================================================
+         2. REQUIRED FIELD FEEDBACK
+         ================================================================ */
       /* --- required-field feedback ------------------------------------- */
       .needed > .control-label:after {
         content: " *";
@@ -88,6 +94,9 @@
         cursor: not-allowed;
       }
 
+      /* ================================================================
+         3. RANKING SECTION (CARRIED OVER FROM RESULT PAGE)
+         ================================================================ */
       /* --- ranking carried over from result.html ------------------------ */
       #ranking-box {
         display: none;
@@ -109,6 +118,9 @@
         margin-bottom: 18px;
       }
 
+      /* ================================================================
+         4. OPTIONAL "MATCH MY THREE WORDS" SECTION
+         ================================================================ */
       /* --- optional "match my three words" ------------------------------ */
       #words-box {
         display: none;
@@ -137,18 +149,49 @@
         color: #fff;
       }
 
-      /* --- date field: label above input ------------------------------ */
-      #group-date #date-label {
+      /* ================================================================
+         5. FORM STYLING
+         ================================================================ */
+      /* Form card styling; Bootstrap handles label and control alignment. */
+      .travelForm {
         width: 100%;
-        text-align: left;
-        padding-right: 15px;
+        margin: 32px auto 48px;
+        padding: clamp(20px, 4vw, 40px);
+        border: 1px solid #e1eaec;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(21, 50, 67, 0.12);
+        box-sizing: border-box;
       }
-      #group-date > .col-sm-12 {
+      .travelForm .control-label {
+        color: #153243;
+        font-family: "Tienne", serif;
+        font-size: 1.5rem;
+        padding-top: 10px;
+      }
+      .travelForm .form-control {
         width: 100%;
+        max-width: none;
+        min-height: 44px;
+        box-sizing: border-box;
       }
+      .travelForm #Airline-label,
+      .travelForm #Hotel-label,
+      .travelForm #budget-label,
+      .travelForm #popularity-label
+      .travelForm #date-label,
+      .travelForm #duration-label {
+        max-width: none;
+        white-space: nowrap;
+      }
+
+      /* ================================================================
+         2. PAGE HEADER AND SAVED-PREFERENCE BANNERS
+         ================================================================ */
     </style>
   </head>
   <body>
+    <!-- Header banner -->
     <div class="container-fluid text-left">
       <a
         class="title"
@@ -163,7 +206,7 @@
       <div
         id="formContainer"
         class="container">
-        <!-- Filled in from the jm_preferences cookie set on result.html -->
+        <!-- 3A. Saved ranked destinations from result.html -->
         <div id="ranking-box">
           <a
             href="result.html"
@@ -199,49 +242,62 @@
             theme.</span
           >
         </div>
-
+        <div class="travelForm">
         <form
           class="form-horizontal"
-          id="travelForm"
+          id="budgetForm"
           novalidate>
+          <!-- 3B. Basic travel preferences -->
           <div
-            class="form-group"
-            id="group-price">
+            class="form-group">
             <label
-              id="price-range-label"
+              id="budget-label"
               for="price-range"
               class="col-sm-2 control-label"
-              >Budget:</label>
-            <div class="col-sm-10">
-                <span class="range-ends">$150 &ndash; $10,000+</span>
-                <input
+              >Budget:</label
+            >
+            <div class="col-sm-12">
+              <span class="range-ends">$150 &ndash; $10,000+</span>
+              <input
                 type="range"
                 class="form-control"
                 id="price-range"
                 min="150"
                 max="10000"
                 step="50"
-                value="150" />
-                <span id="budgetValue">150</span>
-              
+                value="150" 
+                required/>
+              <span id="budget-value">150</span>
+              </div>
             </div>
-          </div>
+            <div class="form-group">
+              <div class="col-sm-10 col-sm-offset-6 text-right">
+                <button
+                  class="btn btn-info"
+                  type="button"
+                  id="advanced-search"
+                  data-toggle="collapse"
+                  data-target="#advanced-options">
+                  Advanced Options
+                </button>
+              </div>
+            </div>
+          </form>
+          <form class="form-inline"
+          id="searchform">
           <div
             class="form-group needed"
             id="group-date">
-            <label id="date-label"
+            <label
+              id="date-label"
               for="date"
-              class="col-sm-12 control-label"
-              >Date:</label
-            >
-            <div class="col-sm-12">
+              >Date:</label>
               <input
                 type="date"
                 class="form-control"
-                id="date"
+                id="date-input"
                 placeholder="Enter date"
                 required />
-            </div>
           </div>
           <div
             class="form-group needed"
@@ -249,79 +305,78 @@
             <label
               id="duration-label"
               for="duration"
-              class="col-sm-2 control-label"
               >Duration (days):</label
             >
-            <div class="col-sm-10">
-              <input
-                type="number"
-                class="form-control"
-                id="duration-input"
-                min="1"
-                max="60"
-                placeholder="Enter duration in days"
-                required />
-            </div>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="duration-input"
+                  min="1"
+                  max="60"
+                  placeholder="Enter duration"
+                  required />
           </div>
+            
           <div
-            class="form-group needed"
-            id="group-airline">
-            <label
-              for="Airline"
-              class="col-sm-2 control-label"
-              >Preferred Airline:</label
-            >
-            <div class="col-sm-10">
-              <input
-                type="text"
-                class="form-control"
-                id="Airline"
-                placeholder="Enter preferred airline"
-                required />
+              id="advanced-options"
+              class="collapse">
+            <!-- 3C. Advanced airline, hotel, and popularity preferences -->
+            <div
+              class="form-group needed"
+              id="group-airline">
+              <label
+                id="Airline-label"
+                for="Airline-input"
+                >Airline:</label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="Airline-input"
+                  placeholder="Enter preferred airline"
+                  required/>
             </div>
-          </div>
-          <div
-            class="form-group needed"
-            id="group-hotel">
-            <label
-              for="Hotel"
-              class="col-sm-2 control-label"
-              >Hotel Price Range:</label
-            >
-            <div class="col-sm-10">
-              <select
-                class="form-control"
-                id="Hotel"
-                required>
-                <option value="">Select a hotel price range</option>
-                <option value="budget">Hotel $ &ndash; budget</option>
-                <option value="mid">Hotel $$ &ndash; mid-range</option>
-                <option value="luxury">Hotel $$$ &ndash; luxury</option>
-              </select>
+            <div
+              class="form-group needed"
+              id="group-hotel">
+              <label
+                id="Hotel-label"
+                for="Hotel-input"
+                >Hotel Price Range:</label
+              >
+                <select
+                  required
+                  class="form-control"
+                  id="Hotel-input">
+                  <option value="">Select a hotel price range</option>
+                  <option value="budget">Hotel $ &ndash; budget</option>
+                  <option value="mid">Hotel $$ &ndash; mid-range</option>
+                  <option value="luxury">Hotel $$$ &ndash; luxury</option>
+                </select>
             </div>
+            <div
+              class="form-group needed"
+              id="group-popularity">
+              <label
+                id="popularity-label"
+                for="popularity-input"
+                >Popularity:</label
+              >
+                <select
+                  class="form-control"
+                  id="popularity-input"
+                  required>
+                  <option value="">Select popularity</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+
           </div>
-          <div
-            class="form-group needed"
-            id="group-popularity">
-            <label
-              for="popularity"
-              class="col-sm-2 control-label"
-              >Popularity:</label
-            >
-            <div class="col-sm-10">
-              <select
-                class="form-control"
-                id="popularity"
-                required>
-                <option value="">Select popularity</option>
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="col-sm-offset-2 col-sm-10">
+          </form>
+        <div class="form-group">
+            <!-- 3D. Search action and validation status -->
               <button
                 type="submit"
                 class="btn btn-primary"
@@ -330,13 +385,13 @@
                 Search
               </button>
               <div id="form-status">Fill in every field to enable Search.</div>
-            </div>
           </div>
-        </form>
+          </div>
       </div>
       <div
         id="resultContainer"
         class="container">
+        <!-- 4. Generated travel-plan results -->
         <ol
           class="list-group"
           id="resultList">
@@ -350,6 +405,7 @@
         </ol>
       </div>
     </div>
+    <!-- 5. Footer -->
     <footer
       class="text-center"
       id="footer"
@@ -358,6 +414,10 @@
       <a href="index.html"> Back to Home</a>
     </footer>
 
+    <!-- 6. Page behavior: cookies, validation, and API submission -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <script>
       (function () {
         var API_URL =
@@ -370,7 +430,7 @@
         var WORDS_COOKIE = "jm_words"; // the 3 words from question.html
 
         var slider = document.getElementById("price-range");
-        var output = document.getElementById("budgetValue");
+        var output = document.getElementById("budget-value");
         var form = document.getElementById("travelForm");
         var btn = document.getElementById("searchBtn");
         var status = document.getElementById("form-status");
@@ -492,10 +552,22 @@
         /* ---------- every field must be filled before Search works ------- */
         var fields = [
           { id: "date", group: "group-date", label: "Date" },
-          { id: "duration", group: "group-duration", label: "Duration" },
-          { id: "Airline", group: "group-airline", label: "Preferred airline" },
-          { id: "Hotel", group: "group-hotel", label: "Hotel price range" },
-          { id: "popularity", group: "group-popularity", label: "Popularity" },
+          { id: "duration-input", group: "group-duration", label: "Duration" },
+          {
+            id: "Airline-input",
+            group: "group-airline",
+            label: "Preferred airline",
+          },
+          {
+            id: "Hotel-input",
+            group: "group-hotel",
+            label: "Hotel price range",
+          },
+          {
+            id: "popularity-input",
+            group: "group-popularity",
+            label: "Popularity",
+          },
         ];
 
         function valueOf(field) {
